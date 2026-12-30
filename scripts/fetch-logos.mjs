@@ -116,7 +116,15 @@ function width(buf, e) {
   return null;
 }
 /* Google's "no favicon" globe is a 16px image, so it fails the size test; real logos are bigger. */
+/* The bytes must really be that kind of image: some sites answer with an HTML page and an image content type. */
+function looksLike(buf, e) {
+  if (e === 'png') return buf.length > 8 && buf.readUInt32BE(0) === 0x89504e47;
+  if (e === 'jpg') return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8;
+  if (e === 'ico') return buf.length > 4 && buf.readUInt32BE(0) === 0x00000100;
+  return true;
+}
 function good(name, buf, e) {
+  if (!looksLike(buf, e)) return false;
   const w = width(buf, e);
   if (name === 'google' || name === 'gstatic') return w != null ? w >= 32 : buf.length >= 1500;
   return w != null ? w >= 16 : buf.length >= 300;

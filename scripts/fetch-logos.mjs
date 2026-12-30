@@ -125,7 +125,7 @@ function good(name, buf, e) {
 /* More ways to find a logo for sites that block plain favicon requests. Each notes why it failed in `log`. */
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const WIKI_PAGE = {
-  'macronix.com': 'Macronix', 'unimicron.com': 'Unimicron', 'ulalaunch.com': 'United Launch Alliance',
+  'macronix.com': 'Macronix', 'unimicron.com': 'Unimicron',   /* ULA left out: its Wikipedia lead image is a rocket photo, not a logo */
   'nanyapcb.com.tw': 'Nan Ya PCB', 'inari-amertron.com.my': 'Inari Amertron', 'jcetglobal.com': 'JCET Group',
 };
 /* curl gets through some bot filters that drop Node's own HTTP client, and tells us why a request failed. */
